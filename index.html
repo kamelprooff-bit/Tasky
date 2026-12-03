@@ -6,7 +6,7 @@
 <title>Tasky — Plan your day by the hour</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
 :root {
   --bg-primary: #111111;
@@ -723,7 +723,7 @@ body {
     <span class="tooltip" data-i18n="nav_stats">Statistics</span>
   </button>
   <div class="sidebar-bottom">
-    <button class="nav-btn" onclick="openGoogleModal()" id="nav-login" title="Sign in">
+    <button class="nav-btn" onclick="authClick()" id="nav-login" title="Sign in">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       <span class="tooltip" data-i18n="sign_in">Sign in</span>
     </button>
@@ -740,7 +740,7 @@ body {
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
     <span data-i18n="nav_stats">Stats</span>
   </button>
-  <button class="bnav-btn" onclick="openGoogleModal()" id="bnav-login">
+  <button class="bnav-btn" onclick="authClick()" id="bnav-login">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     <span data-i18n="sign_in">Sign in</span>
   </button>
@@ -767,7 +767,7 @@ body {
       <div class="lang-menu" id="langMenu">
         <!-- populated by JS -->
       </div>
-      <button class="auth-bar" id="authBtn" onclick="openGoogleModal()">
+      <button class="auth-bar" id="authBtn" onclick="authClick()">
         <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.259c-.806.54-1.837.859-3.048.859-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/><path d="M3.964 10.705A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.705V4.963H.957C.347 6.175 0 7.55 0 9s.348 2.826.957 4.037l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.964L3.964 7.295C4.672 5.169 6.656 3.58 9 3.58z" fill="#EA4335"/></svg>
         <span data-i18n="sign_in">Sign in</span>
       </button>
@@ -916,7 +916,7 @@ body {
     <svg class="google-logo" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
     <h2 class="google-title" data-i18n="signin_title">Sign in to Tasky</h2>
     <p class="google-sub" data-i18n="signin_sub">Your tasks will be saved to your Google account and synced across all devices.</p>
-    <button class="btn-google" onclick="simulateGoogleLogin()">
+    <button class="btn-google" onclick="googleLogin()">
       <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#fff" d="M44.5 20H24v8.5h11.8C34.7 33.9 29.8 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/></svg>
       <span data-i18n="continue_google">Continue with Google</span>
     </button>
@@ -1168,8 +1168,19 @@ const CATEGORIES = [
   { key:'social', icon:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>' },
 ];
 
-let tasks = JSON.parse(localStorage.getItem('tasky_tasks') || '[]');
-function saveTasks() { localStorage.setItem('tasky_tasks', JSON.stringify(tasks)); }
+const SUPABASE_URL = 'https://okyybwxanbbmtnjqnhwj.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_RAgSShYQazrBktsbWrdFGA_QiuAUJnm';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let tasks = [];
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+async function loadTasks() {
+  if (!currentUser) { tasks = []; return; }
+  const { data, error } = await sb.from('tasks').select('id,name,hour,category,done,date').order('hour');
+  if (error) { console.error(error); alert('Could not load tasks: ' + error.message); return; }
+  tasks = data || [];
+}
 
 let editingHour = null;
 let selectedCat = 'work';
@@ -1187,9 +1198,10 @@ function fmtHour(h) {
 function fmtHour24(h) {
   return String(h).padStart(2,'0') + ':00';
 }
-function todayStr() {
-  return new Date().toISOString().slice(0,10);
+function dateStr(d) {
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
+function todayStr() { return dateStr(new Date()); }
 
 // ───────────────────────────────────────────────
 // TIMELINE
@@ -1248,7 +1260,7 @@ function createChip(tk) {
   const cat = CATEGORIES.find(c=>c.key===tk.category);
   chip.innerHTML = `
     <div class="chip-icon">${cat?.icon||''}</div>
-    <span class="task-text">${tk.name}</span>
+    <span class="task-text">${esc(tk.name)}</span>
     <button class="done-btn" onclick="toggleDone('${tk.id}')">
       ${tk.done?'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>':''}
     </button>
@@ -1258,13 +1270,20 @@ function createChip(tk) {
   return chip;
 }
 
-function toggleDone(id) {
+async function toggleDone(id) {
   const tk = tasks.find(t=>t.id===id);
-  if (tk) { tk.done = !tk.done; saveTasks(); renderTimeline(); }
+  if (!tk) return;
+  tk.done = !tk.done;
+  renderTimeline();
+  const { error } = await sb.from('tasks').update({ done: tk.done }).eq('id', id);
+  if (error) { tk.done = !tk.done; renderTimeline(); alert(error.message); }
 }
-function deleteTask(id) {
+async function deleteTask(id) {
+  const backup = tasks;
   tasks = tasks.filter(t=>t.id!==id);
-  saveTasks(); renderTimeline();
+  renderTimeline();
+  const { error } = await sb.from('tasks').delete().eq('id', id);
+  if (error) { tasks = backup; renderTimeline(); alert(error.message); }
 }
 
 function updateProgressUI() {
@@ -1332,12 +1351,16 @@ function selectCat(key) {
 
 function closeModal() { document.getElementById('addTaskModal').classList.remove('open'); }
 
-function saveTask() {
+async function saveTask() {
   const name = document.getElementById('taskName').value.trim();
   if (!name) { document.getElementById('taskName').focus(); return; }
+  if (!currentUser) { closeModal(); openGoogleModal(); return; }
   const hour = parseInt(document.getElementById('taskHour').value);
-  tasks.push({ id: Date.now()+'', name, hour, category: selectedCat, done: false, date: todayStr() });
-  saveTasks();
+  const { data, error } = await sb.from('tasks')
+    .insert({ name, hour, category: selectedCat, done: false, date: todayStr() })
+    .select('id,name,hour,category,done,date').single();
+  if (error) { alert(error.message); return; }
+  tasks.push(data);
   closeModal();
   renderTimeline();
 }
@@ -1392,7 +1415,7 @@ function computeStreak() {
   let streak = 0;
   let d = new Date();
   for (let i=0; i<90; i++) {
-    const ds = d.toISOString().slice(0,10);
+    const ds = dateStr(d);
     if (dates.includes(ds)) streak++;
     else if (i>0) break;
     d.setDate(d.getDate()-1);
@@ -1414,7 +1437,7 @@ function renderBarChart(today) {
     for (let i=6;i>=0;i--) {
       const d=new Date(); d.setDate(d.getDate()-i);
       labels.push(days[d.getDay()]);
-      values.push(tasks.filter(tk=>tk.date===d.toISOString().slice(0,10)&&tk.done).length);
+      values.push(tasks.filter(tk=>tk.date===dateStr(d)&&tk.done).length);
     }
   } else {
     for (let i=3;i>=0;i--) {
@@ -1518,16 +1541,41 @@ function openGoogleModal() { document.getElementById('googleModal').classList.ad
 function closeGoogleModal() { document.getElementById('googleModal').classList.remove('open'); }
 document.getElementById('googleModal').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeGoogleModal(); });
 
-function simulateGoogleLogin() {
-  currentUser = { name:'Alex Johnson', email:'alex@gmail.com', initials:'AJ' };
-  closeGoogleModal();
+async function googleLogin() {
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: window.location.origin }
+  });
+  if (error) alert(error.message);
+}
+async function signOut() {
+  if (!confirm('Sign out?')) return;
+  await sb.auth.signOut();
+}
+function initialsOf(name) {
+  return (name||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+}
+function authClick() { currentUser ? signOut() : openGoogleModal(); }
+
+function renderAuth() {
   const authBtn = document.getElementById('authBtn');
-  authBtn.innerHTML=`<div class="user-avatar">${currentUser.initials}</div><span>${currentUser.name.split(' ')[0]}</span>`;
-  authBtn.classList.add('signed-in');
-  authBtn.onclick=()=>{};
-  document.getElementById('nav-login').innerHTML=`<div class="user-avatar" style="width:28px;height:28px;font-size:10px">${currentUser.initials}</div><span class="tooltip">${currentUser.email}</span>`;
+  const navLogin = document.getElementById('nav-login');
   const bnavLogin = document.getElementById('bnav-login');
-  if (bnavLogin) bnavLogin.innerHTML=`<div class="user-avatar" style="width:26px;height:26px;font-size:10px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#111;font-weight:700">${currentUser.initials}</div><span>${currentUser.name.split(' ')[0]}</span>`;
+  if (currentUser) {
+    const meta = currentUser.user_metadata || {};
+    const name = meta.full_name || meta.name || currentUser.email || 'User';
+    const ini = esc(initialsOf(name));
+    const first = esc(name.split(' ')[0]);
+    authBtn.innerHTML = `<div class="user-avatar">${ini}</div><span>${first}</span>`;
+    authBtn.classList.add('signed-in');
+    navLogin.innerHTML = `<div class="user-avatar" style="width:28px;height:28px;font-size:10px">${ini}</div><span class="tooltip">${esc(currentUser.email||'')} — click to sign out</span>`;
+    bnavLogin.innerHTML = `<div class="user-avatar" style="width:26px;height:26px;font-size:10px">${ini}</div><span>${first}</span>`;
+  } else {
+    authBtn.classList.remove('signed-in');
+    authBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 18 18" fill="none"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.259c-.806.54-1.837.859-3.048.859-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/><path d="M3.964 10.705A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.705V4.963H.957C.347 6.175 0 7.55 0 9s.348 2.826.957 4.037l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.964L3.964 7.295C4.672 5.169 6.656 3.58 9 3.58z" fill="#EA4335"/></svg><span data-i18n="sign_in">${t('sign_in')}</span>`;
+    navLogin.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="tooltip" data-i18n="sign_in">${t('sign_in')}</span>`;
+    bnavLogin.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="sign_in">${t('sign_in')}</span>`;
+  }
 }
 
 // ───────────────────────────────────────────────
@@ -1578,7 +1626,26 @@ function seedDemoData() {
 
   seedDemoData();
   applyI18n();
+  renderAuth();
   renderTimeline();
+
+  async function onSession(session) {
+    const newUser = session ? session.user : null;
+    const changed = (newUser?.id || null) !== (currentUser?.id || null);
+    currentUser = newUser;
+    renderAuth();
+    if (changed) {
+      await loadTasks();
+      renderTimeline();
+      if (document.getElementById('page-stats').classList.contains('active')) renderStats();
+      if (currentUser) closeGoogleModal();
+    }
+  }
+  sb.auth.getSession().then(({ data }) => {
+    onSession(data.session);
+    if (!data.session) openGoogleModal();
+  });
+  sb.auth.onAuthStateChange((_e, session) => { setTimeout(()=>onSession(session), 0); });
 
   // Live clock
   setInterval(()=>{
